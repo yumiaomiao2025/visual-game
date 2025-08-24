@@ -17,78 +17,93 @@ interface Dialogue {
  * 选项类型定义
  * 属性：
  * - text: 选项文本
- * - next: 跳转到的分支名
+ * - next: 跳转到的帧名
  */
 interface Choice {
     text: string // 选项文本
-    next: string // 跳转到的分支名
+    nextId: string // 跳转到的帧名
 }
 
 /**
- * 场景类型定义
- * Scene是场景，亦是分支，是剧情的最小单元
- * 属性：
- * - id: 分支的唯一标识符
- * - background: 背景图片的文件名
- * - dialogues: 对话内容，包含说话人和对话内容
- * - choices: 选项内容，包含选项文本和跳转到的分支
+ * 帧类型定义
+ * - dialogue: 对话帧
+ * - choice: 选择帧
+ * - end: 结束帧
  */
-interface Scene {
-    id: string // 分支的唯一标识符
-    background: string[] // 背景图片的文件名
-    dialogues?: Dialogue[] // 对话内容，包含说话人和对话内容
+type FrameType = "dialogue" | "choice" | "end"
+
+/**
+ * 帧类型定义
+ * Frame是帧，是故事的最小单元
+ * 属性：
+ * - name: 帧的名称
+ * - id: 帧的唯一标识符
+ * - type: 帧的类型
+ * - background: 背景图片的文件名（可选）
+ * - video: 视频文件的路径（可选）
+ * - audio: 音频文件的路径（可选）
+ * - dialogue: 对话内容，包含说话人和对话内容（可选）
+ * - choices: 选项内容，包含选项文本和跳转到的分支（可选）
+ * - branchName: 分支名称（可选，可以作为故事线的标识）
+ * - nextId: 下一个帧的唯一标识符（可选）
+ */
+interface Frame {
+    name: string // 帧的名称
+    id: string // 帧的唯一标识符
+    type: string// 帧的类型
+    background?: string // 背景图片的文件名
+    video?: string // 视频文件的路径
+    audio?: string // 音频文件的路径
+    dialogue?: Dialogue // 对话内容，包含说话人和对话内容
     choices?: Choice[] // 选项内容，包含选项文本和跳转到的分支
+    branchName?: string // 分支名称（可选，可以作为故事线的标识）
+    nextId?: string // 下一个帧的唯一标识符（可选）
 }
 
 /**
  * 故事状态类型定义
  * 属性:
- * - allScenes: 故事的所有分支
- * - currentSceneId: 当前分支的唯一标识符
- * - dialogueIndex: 当前对话的索引(目前处于第几条对话)
+ * - allFrames: 故事的所有帧
+ * - currentFrameId: 当前帧的唯一标识符
  */
 interface StoryState {
-    allScenes: Record<string, Scene> // Record<string, Scene> 表示一个对象，键是字符串，值是Scene类型 故事的所有分支
-    currentSceneId: string  // 当前分支的唯一标识符
-    dialogueIndex: number  // 当前对话的索引(目前处于第几条对话)
+    allFrames: Record<string, Frame> // 故事的所有帧
+    currentFrameId: string  // 当前帧的唯一标识符
 }
 
 export const useStoryStore = defineStore('story', {
     state: (): StoryState => ({
-        allScenes: storyData,
-        currentSceneId: 'start',
-        dialogueIndex: 0,
+        allFrames: storyData,
+        currentFrameId: 'start_01',
     }),
     
     getters: {
-        // 当前分支
-        currentScene(state): Scene {
-            return state.allScenes[state.currentSceneId]
-        },
-        // 当前对话
-        currentDialogue(state): Dialogue | null { 
-            return this.currentScene.dialogues?.[state.dialogueIndex] || null
+        // 当前帧
+        currentFrame(state): Frame {
+            return state.allFrames[state.currentFrameId]
         },
         choices(): Choice[] | null {
-            return this.currentScene.choices || null
+            return this.currentFrame.choices || null
         },
-        isDialogueEnd(state): boolean {
-            return state.dialogueIndex >= (this.currentScene.dialogues?.length || 0)
+        currentBackground(): string {
+            return this.currentFrame.background || ''
         },
-        currentBackground(state): string {
-            return this.currentScene.background[state.dialogueIndex]
-        }
+        currentType(): FrameType {
+            return (this.currentFrame.type as FrameType) || 'dialogue'
+        },
+        currentDialogue(): Dialogue | null {
+            return this.currentFrame.dialogue || null
+        },
     },
     actions: {
-        nextDialogue() { 
-            if(this.currentScene.dialogues && this.dialogueIndex < this.currentScene.dialogues.length){
-                this.dialogueIndex++
+        nextFrame() {
+            if (this.currentFrame.type !== "end") {
+                this.currentFrameId = this.currentFrame.nextId || ''
             }
         },
-        choose(nextSceneId: string) { 
-            if (this.allScenes[nextSceneId]) {
-                this.currentSceneId = nextSceneId
-                this.dialogueIndex = 0
+        choose(nextFrameId: string) {
+            if (this.allFrames[nextFrameId]) {
+                this.currentFrameId = nextFrameId
             } else {
                 console.warn('故事已经结束辣，没有这个分支了')
             }

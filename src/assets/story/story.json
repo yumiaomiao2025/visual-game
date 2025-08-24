@@ -1,28 +1,49 @@
 {
-    "start": {
-        "id": "start",
-        "background": ["start_01.jpg", "start_02.jpg", "start_03.jpg"],
-        "dialogues": [
-            { "speaker": "小雨", "text": "你终于来了……" },
-            { "speaker": "你", "text": "嗯，我一直都在等你。" }
-        ],
+    "start_01": {
+        "name": "start_01",
+        "id": "start_01",
+        "type": "dialogue",
+        "background": "start_01.jpg",
+        "dialogue": { "speaker": "小雨", "text": "你终于来了……" },
+        "nextId": "start_02"
+    },
+    "start_02": {
+        "name": "start_02",
+        "id": "start_02",
+        "type": "dialogue",
+        "background": "start_02.jpg",
+        "dialogue": { "speaker": "你", "text": "嗯，我一直都在等你。" },
+        "nextId": "start_03"
+    },
+    "start_03": {
+        "name": "start_03",
+        "id": "start_03",
+        "type": "choice",
+        "background": "start_03.jpg",
         "choices": [
-            { "text": "握住她的手", "next": "hold_hand" },
-            { "text": "什么也不做", "next": "do_nothing" }
+            { "text": "握住她的手", "nextId": "hold_hand_01" },
+            { "text": "什么也不做", "nextId": "do_nothing_01" }
         ]
     },
-    "hold_hand": {
-        "id": "hold_hand",
-        "background": ["hold_hand_01.jpg"],
-        "dialogues": [
-            { "speaker": "小雨", "text": "......谢谢你。" }
-        ]
+    "hold_hand_01": {
+        "name": "hold_hand_01",
+        "id": "hold_hand_01",
+        "type": "dialogue",
+        "background": "hold_hand_01.jpg",
+        "dialogue": { "speaker": "小雨", "text": "......谢谢你。" },
+        "nextId": "hold_hand_02"
     },
-    "do_nothing": {
-        "id": "do_nothing",
-        "background": ["do_nothing_01.jpg"],
-        "dialogues": [
-            { "speaker": "小雨", "text": "你果然还是不信任我。" }
-        ]
+    "hold_hand_02": {
+        "name": "hold_hand_02",
+        "id": "hold_hand_02",
+        "type": "end",
+        "background": "hold_hand_01.jpg"
+    },
+    "do_nothing_01": {
+        "name": "do_nothing_01",
+        "id": "do_nothing_01",
+        "type": "end",
+        "background": "do_nothing_01.jpg",
+        "dialogue": { "speaker": "小雨", "text": "你果然还是不信任我。" }
     }
 }

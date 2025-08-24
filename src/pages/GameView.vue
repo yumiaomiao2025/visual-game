@@ -3,18 +3,18 @@
     <div 
         class="game-view"
     >
-        <img :src="`/story-bg-images/${currentBackground}`" alt="背景图" class="background-image" @click="nextDialogue">
+        <img :src="`/story-bg-images/${currentBackground}`" alt="背景图" class="background-image" @click="nextFrame">
         <!-- 需要加视频播放，而且这里的game-view的图应该自适应才对 -->
-        <div v-if="currentDialogue" class="dialogue-box">
-            <span class="character">{{ currentDialogue.speaker }}：</span>
-            <span class="text">{{ currentDialogue.text }}</span>
+        <div v-if="currentType === 'dialogue'" class="dialogue-box">
+            <span class="character">{{ currentDialogue?.speaker }}：</span>
+            <span class="text">{{ currentDialogue?.text }}</span>
         </div>
 
-        <div class="choices" v-if="showChoices">
+        <div class="choices" v-if="currentType === 'choice'">
             <button
                 v-for="choice in choices"
-                :key="choice.next"
-                @click="chooseScene(choice.next)"
+                :key="choice.nextId"
+                @click="chooseFrames(choice.nextId)"
             >
                 {{ choice.text }}
             </button>
@@ -29,16 +29,16 @@ import { useStoryStore } from '@/store/story'
 
 const storyStore = useStoryStore()
 
+const currentType = computed(() => storyStore.currentType)
 const currentDialogue = computed(() => storyStore.currentDialogue)
 const choices = computed(() => storyStore.choices)
 const currentBackground = computed(() => storyStore.currentBackground)
-const showChoices = computed(() => choices.value && storyStore.isDialogueEnd)
 
-function nextDialogue() {
-    storyStore.nextDialogue()
+function nextFrame() {
+    storyStore.nextFrame()
 }
 
-function chooseScene(nextSceneId: string) {
+function chooseFrames(nextSceneId: string) {
     storyStore.choose(nextSceneId)
 }
 
