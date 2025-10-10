@@ -2,48 +2,285 @@
     "start_01": {
         "name": "start_01",
         "id": "start_01",
-        "type": "dialogue",
+        "type": "image",
         "background": "start_01.jpg",
-        "dialogue": { "speaker": "小雨", "text": "你终于来了……" },
         "nextId": "start_02"
     },
     "start_02": {
         "name": "start_02",
         "id": "start_02",
-        "type": "dialogue",
+        "type": "image",
         "background": "start_02.jpg",
-        "dialogue": { "speaker": "你", "text": "嗯，我一直都在等你。" },
         "nextId": "start_03"
     },
     "start_03": {
         "name": "start_03",
         "id": "start_03",
+        "type": "voiceOver",
+        "background": "start_02.jpg",
+        "voiceOver": ["如果有可能，我希望我永远也不知道这串数字的含义"],
+        "nextId": "start_04"
+    },
+    "start_04": {
+        "name": "start_04",
+        "id": "start_04",
+        "type": "dialogue",
+        "background": "start_04.jpg",
+        "dialogue": [
+            { "speaker": "你", "text": "在干嘛呢？一个人独处可不是什么值得羡慕的事情啊！" },
+            { "speaker": "小雨", "text": "混蛋。没看到这灿烂的太阳么？滚回你的洞穴去，别打扰我的安宁。" }
+        ],
+        "nextId": "start_04"
+    },
+    "start_05": {
+        "name": "start_05",
+        "id": "start_05",
         "type": "choice",
-        "background": "start_03.jpg",
+        "background": "start_05.jpg",
         "choices": [
-            { "text": "握住她的手", "nextId": "hold_hand_01" },
-            { "text": "什么也不做", "nextId": "do_nothing_01" }
+            { "text": "无视她的意愿，继续留在这里", "nextId": "ignore_01" },
+            { "text": "遵从她的意愿，转身离开", "nextId": "follow_01" }
         ]
     },
-    "hold_hand_01": {
-        "name": "hold_hand_01",
-        "id": "hold_hand_01",
+    "ignore_01": {
+        "name": "ignore_01",
+        "id": "ignore_01",
         "type": "dialogue",
-        "background": "hold_hand_01.jpg",
-        "dialogue": { "speaker": "小雨", "text": "......谢谢你。" },
-        "nextId": "hold_hand_02"
+        "background": "start_05.jpg",
+        "dialogue": [
+            { "speaker": "你", "text": "我只是想帮你。" },
+            { "speaker": "小雨", "text": "我不需要任何人的帮助，你听明白了吗？" }
+        ],
+        "nextId": "ignore_02"
     },
-    "hold_hand_02": {
-        "name": "hold_hand_02",
-        "id": "hold_hand_02",
-        "type": "end",
-        "background": "hold_hand_01.jpg"
+    "ignore_02": {
+        "name": "ignore_02",
+        "id": "ignore_02",
+        "type": "voiceOver",
+        "background": "ignore_02.jpg",
+        "voiceOver": ["咻咻咻~~~！！！"],
+        "nextId": "ignore_03"
     },
-    "do_nothing_01": {
-        "name": "do_nothing_01",
-        "id": "do_nothing_01",
+    "ignore_03": {
+        "name": "ignore_03",
+        "id": "ignore_03",
+        "type": "dialogue",
+        "background": "ignore_02.jpg",
+        "dialogue": [
+            { "speaker": "你", "text": "所以，你躲我后面干嘛？" },
+            { "speaker": "小雨", "text": "笨蛋，无论如何，帮我挡一会，一会就好。" }
+        ],
+        "nextId": "ignore_04"
+    },
+    "ignore_04": {
+        "name": "ignore_04",
+        "id": "ignore_04",
+        "type": "dialogue",
+        "background": "ignore_04.jpg",
+        "dialogue": [
+            { "speaker": "一个陌生男子", "text": "呦呦哟，这是哪来的炸毛小猫咪啊？昨天阿姨还说你乖呢。" },
+            { "speaker": "小雨", "text": "你才是猫咪，你全家都是猫咪。" }
+        ],
+        "nextId": "ignore_05"
+    },
+    "ignore_05": {
+        "name": "ignore_05",
+        "id": "ignore_05",
+        "type": "dialogue",
+        "background": "ignore_04.jpg",
+        "dialogue": [
+            { "speaker": "一个陌生男子", "text": "是，我是小猫咪。那你怎么把我的逗猫棒拿走了呢？？还是趁着我和阿姨说话的时候！！" },
+            { "speaker": "小雨", "text": "......" },
+            { "speaker": "你", "text": "我说这是怎么一回事啊小雨！" },
+            { "speaker": "一个陌生男子", "text": "算了，不跟你计较。看你这幅可怜兮兮的样子，明天记得放回去。" }
+        ],
+        "nextId": "ignore_06"
+    },
+    "ignore_06": {
+        "name": "ignore_06",
+        "id": "ignore_06",
+        "type": "voiceOver",
+        "background": "ignore_04.jpg",
+        "voiceOver": ["小雨牵着你快速离开了公告栏"],
+        "nextId": "coffee_01"
+    },
+    "coffee_01": {
+        "name": "coffee_01",
+        "id": "coffee_01",
+        "type": "dialogue",
+        "background": "coffee_01.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "啊~真是一道令人着迷的甜品" },
+            { "speaker": "小雨", "text": "忘记刚刚发生的一切，听到没" },
+            { "speaker": "你", "text": "所以你打算对我说些什么来挽救下你的形象？" }
+        ],
+        "nextId": "coffee_02"
+    },
+    "coffee_02": {
+        "name": "coffee_02",
+        "id": "coffee_02",
+        "type": "dialogue",
+        "background": "coffee_02.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "这有什么？反正人们只愿意相信自己眼睛看到的事情？语言是乏力的" },
+            { "speaker": "小雨", "text": "可是到最后，我总能让下一个相信我的人，看见他想看见的真相" },
+            { "speaker": "你", "text": "可你伤害的是自己" }
+        ],
+        "nextId": "coffee_03"
+    },
+    "coffee_03": {
+        "name": "coffee_03",
+        "id": "coffee_03",
+        "type": "dialogue",
+        "background": "coffee_03.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "自己...我早已不是曾经的自己了...从那场雪开始" }
+        ],
+        "nextId": "coffee_04"
+    },
+    "coffee_04": {
+        "name": "coffee_04",
+        "id": "coffee_04",
+        "type": "dialogue",
+        "background": "coffee_04.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "你知道吗？电次君，那场雪本不应该下的，毫无理由，毫无征兆" },
+            { "speaker": "小雨", "text": "可是没关系，我记住了那个黑夜，电次君在雪中奔跑的狼狈模样哦，所以我们暂时是同盟者" },
+            { "speaker": "你", "text": "你从来都没有忘记，你骗了阿姨..." }
+        ],
+        "nextId": "coffee_05"
+    },
+    "coffee_05": {
+        "name": "coffee_05",
+        "id": "coffee_05",
+        "type": "dialogue",
+        "background": "coffee_05.jpg",
+        "dialogue": [
+            { "speaker": "你", "text": "我也不知道，我能相信你多久？我不希望那一天来的太快" }
+        ],
+        "nextId": "coffee_06"
+    },
+    "coffee_06": {
+        "name": "coffee_06",
+        "id": "coffee_06",
+        "type": "dialogue",
+        "background": "coffee_06.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "快吗？可是小雨等不及了，无非就是代价大了点，我不在乎的" }
+        ],
+        "nextId": "video_01"
+    },
+    "video_01": {
+        "name": "video_01",
+        "id": "video_01",
+        "type": "video",
+        "video": "video_01.mp4",
+        "nextId": "ending_01"
+    },
+    "follow_01": {
+        "name": "follow_01",
+        "id": "follow_01",
+        "type": "voiceOver",
+        "background": "follow_01.jpg",
+        "voiceOver": ["......谢谢你，电次君。很温暖"],
+        "nextId": "follow_02"
+    },
+    "follow_02": {
+        "name": "follow_02",
+        "id": "follow_02",
+        "type": "dialogue",
+        "background": "follow_01.jpg",
+        "dialogue": [
+            { "speaker": "你", "text": "哈~！我就知道你会在这里，你还好吗？别总是一个人啊" },
+            { "speaker": "你", "text": "阿姨会担心的" }
+        ],
+        "nextId": "follow_03"
+    },
+    "follow_03": {
+        "name": "follow_03",
+        "id": "follow_03",
+        "type": "image",
+        "background": "follow_03.jpg",
+        "nextId": "follow_04"
+    },
+    "follow_04": {
+        "name": "follow_04",
+        "id": "follow_04",
+        "type": "dialogue",
+        "background": "follow_04.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "时间不多了，她会记住的" }
+        ],
+        "nextId": "follow_05"
+    },
+    "follow_05": {
+        "name": "follow_05",
+        "id": "follow_05",
+        "type": "voiceOver",
+        "background": "follow_05.jpg",
+        "voiceOver": ["......难道是她？"],
+        "nextId": "video_02"
+    },
+    "video_02": {
+        "name": "video_02",
+        "id": "video_02",
+        "type": "video",
+        "video": "video_02.mp4",
+        "nextId": "follow_06"
+    },
+    "follow_06": {
+        "name": "follow_06",
+        "id": "follow_06",
+        "type": "voiceOver",
+        "background": "follow_06.jpg",
+        "voiceOver": ["......我早该想到的", "我从未再像那个午后一般的心乱"],
+        "nextId": "ending_01"
+    },
+    "ending_01": {
+        "name": "ending_01",
+        "id": "ending_01",
+        "type": "dialogue",
+        "background": "ending_01.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "你确定你要陪我到这里吗？" },
+            { "speaker": "小雨", "text": "你挽救不了什么的..." },
+            { "speaker": "你", "text": "总得让看着你做那些傻事吧？你不是需要一个观众么？小丑或者是英雄，落幕的时候总得热闹些？" },
+            { "speaker": "小雨", "text": "你总是这样，总是这样..." },
+            { "speaker": "你", "text": "难道不是么." }
+        ],
+        "nextId": "ending_02"
+    },
+    "ending_02": {
+        "name": "ending_02",
+        "id": "ending_02",
+        "type": "dialogue",
+        "background": "ending_02.jpg",
+        "dialogue": [
+            { "speaker": "小雨", "text": "我会等等的" },
+            { "speaker": "小雨", "text": "按下去，按下去...这不是你一直想要做的么" }
+        ],
+        "nextId": "ending_03"
+    },
+    "ending_03": {
+        "name": "ending_03",
+        "id": "ending_03",
+        "type": "voiceOver",
+        "background": "ending_02.jpg", 
+        "voiceOver": ["...那么，电次君，晚安了"],
+        "nextId": "ending_04"
+    },
+    "ending_04": {
+        "name": "ending_04",
+        "id": "ending_04",
+        "type": "voiceOver",
+        "background": "ending_04.jpg",
+        "voiceOver": ["故事结束了，我只是记得那个午后，你总说我像个坏人，却不知道，在那个午后，我是多想做一次坏人", "我想擅自为你做一次决定"],
+        "nextId": "ending_05"
+    },
+    "ending_05": {
+        "name": "ending_05",
+        "id": "ending_05",
         "type": "end",
-        "background": "do_nothing_01.jpg",
-        "dialogue": { "speaker": "小雨", "text": "你果然还是不信任我。" }
+        "background": "ending_05.jpg"
     }
 }

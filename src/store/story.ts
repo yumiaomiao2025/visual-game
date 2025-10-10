@@ -27,10 +27,14 @@ interface Choice {
 /**
  * 帧类型定义
  * - dialogue: 对话帧
+ * - voiceOver: 旁白帧
  * - choice: 选择帧
+ * - image: 纯图片帧
+ * - video: 纯视频帧
+ * - audio: 纯音频帧
  * - end: 结束帧
  */
-type FrameType = "dialogue" | "choice" | "end"
+type FrameType = "dialogue" | "voiceOver" | "choice" | "image" | "video" | "audio" | "end"
 
 /**
  * 帧类型定义
