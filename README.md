@@ -21,46 +21,8 @@
 ---
 
 ### 示例
-
-```json
-{
-    "start_01": {
-        "id": "start_01",
-        "type": "dialogue",
-        "background": "start_01.jpg",
-        "dialogue": { "speaker": "小雨", "text": "你终于来了……" },
-        "next": "start_02"
-    },
-    "start_02": {
-        "id": "start_02",
-        "type": "dialogue",
-        "background": "start_02.jpg",
-        "dialogue": { "speaker": "你", "text": "嗯，我一直都在等你。" },
-        "next": "start_03"
-    },
-    "start_03": {
-        "id": "start_03",
-        "type": "choice",
-        "background": "start_03.jpg",
-        "choices": [
-            { "text": "握住她的手", "next": "hold_hand_01" },
-            { "text": "什么也不做", "next": "do_nothing_01" }
-        ]
-    },
-    "hold_hand_01": {
-        "id": "hold_hand_01",
-        "type": "end",
-        "background": ["hold_hand_01.jpg"],
-        "dialogues": [{ "speaker": "小雨", "text": "......谢谢你。" }]
-    },
-    "do_nothing_01": {
-        "id": "do_nothing_01",
-        "type": "end",
-        "background": ["do_nothing_01.jpg"],
-        "dialogues": [{ "speaker": "小雨", "text": "你果然还是不信任我。" }]
-    }
-}
-```
+请参考 src/assets/story/story.json 文件，并替换该文件及
+public/image 和public/video 文件夹中的图片和视频
 
 ### 目前存在的问题
 
