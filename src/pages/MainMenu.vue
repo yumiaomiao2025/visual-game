@@ -1,8 +1,13 @@
 <!-- 页面入口：主菜单 -->
 <template>
     <div class="menu">
-        <h1>视觉小说演示</h1>
+        <h1>Visual Novel</h1>
         <button @click="startGame">开始游戏</button>
+        <button @click="startGame">继续游戏</button>
+        <button @click="startGame">读取存档</button>
+        <button @click="startGame">游戏画廊</button>
+        <button @click="startGame">系统设置</button>
+        <button @click="startGame">退出游戏</button>
     </div>
 </template>
 

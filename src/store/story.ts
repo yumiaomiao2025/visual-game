@@ -58,7 +58,8 @@ interface Frame {
     background?: string // 背景图片的文件名
     video?: string // 视频文件的路径
     audio?: string // 音频文件的路径
-    dialogue?: Dialogue // 对话内容，包含说话人和对话内容
+    dialogue?: Dialogue[] // 对话内容，包含说话人和对话内容
+    voiceOver?: string[] // 旁白内容，包含旁白内容
     choices?: Choice[] // 选项内容，包含选项文本和跳转到的分支
     branchName?: string // 分支名称（可选，可以作为故事线的标识）
     nextId?: string // 下一个帧的唯一标识符（可选）
@@ -69,16 +70,21 @@ interface Frame {
  * 属性:
  * - allFrames: 故事的所有帧
  * - currentFrameId: 当前帧的唯一标识符
+ * - previousFrameId: 上一帧的唯一标识符
  */
 interface StoryState {
     allFrames: Record<string, Frame> // 故事的所有帧
     currentFrameId: string  // 当前帧的唯一标识符
+    previousFrameId: string  // 上一帧的唯一标识符
+    idStack: string[]  // 帧的唯一标识符栈
 }
 
 export const useStoryStore = defineStore('story', {
     state: (): StoryState => ({
         allFrames: storyData,
         currentFrameId: 'start_01',
+        previousFrameId: '',
+        idStack: [],
     }),
     
     getters: {
@@ -86,31 +92,8 @@ export const useStoryStore = defineStore('story', {
         currentFrame(state): Frame {
             return state.allFrames[state.currentFrameId]
         },
-        choices(): Choice[] | null {
-            return this.currentFrame.choices || null
-        },
-        currentBackground(): string {
-            return this.currentFrame.background || ''
-        },
-        currentType(): FrameType {
-            return (this.currentFrame.type as FrameType) || 'dialogue'
-        },
-        currentDialogue(): Dialogue | null {
-            return this.currentFrame.dialogue || null
-        },
     },
-    actions: {
-        nextFrame() {
-            if (this.currentFrame.type !== "end") {
-                this.currentFrameId = this.currentFrame.nextId || ''
-            }
-        },
-        choose(nextFrameId: string) {
-            if (this.allFrames[nextFrameId]) {
-                this.currentFrameId = nextFrameId
-            } else {
-                console.warn('故事已经结束辣，没有这个分支了')
-            }
-        },
-    }
+    // actions: {
+        
+    // }
 })
